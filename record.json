@@ -1,0 +1,38 @@
+{
+  "Records": [
+    {
+      "eventVersion": "2.1",
+      "eventSource": "aws:s3",
+      "awsRegion": "us-east-1",
+      "eventTime": "2026-03-24T12:33:50.862Z",
+      "eventName": "ObjectCreated:Put",
+      "userIdentity": {
+        "principalId": "AIDAJDPLRKLG7UEXAMPLE"
+      },
+      "requestParameters": {
+        "sourceIPAddress": "127.0.0.1"
+      },
+      "responseElements": {
+        "x-amz-request-id": "92d279a1",
+        "x-amz-id-2": "eftixk72aD6Ap51TnqcoF8eFidJG9Z/2"
+      },
+      "s3": {
+        "s3SchemaVersion": "1.0",
+        "configurationId": "tf-s3-topic-20260324121157109400000001",
+        "bucket": {
+          "name": "csv-files",
+          "ownerIdentity": {
+            "principalId": "A3NL1KOZZKExample"
+          },
+          "arn": "arn:aws:s3:::csv-files"
+        },
+        "object": {
+          "key": "raw/20260324T123344Z-bitcoin_tweets_cut.csv",
+          "sequencer": "0055AED6DCD90281E5",
+          "eTag": "53abbb77d76b78594ca49f7ad8e808d9",
+          "size": 98817097
+        }
+      }
+    }
+  ]
+}

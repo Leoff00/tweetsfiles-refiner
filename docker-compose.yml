@@ -1,0 +1,43 @@
+services:
+  localstack:
+    image: localstack/localstack
+    container_name: localstack-tweetsfile
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=iam,sts,s3,sqs,sns,dynamodb
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - DEBUG=1
+    volumes:
+      - ./scripts:/etc/localstack/init/ready.d:Z
+      - "/var/run/docker.sock:/var/run/docker.sock"
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: prometheus-tweetsfile
+    ports:
+      - "9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro,Z
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    container_name: grafana-tweetsfile
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./observability/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro,Z
+      - ./observability/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro,Z
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro,Z
+
+volumes:
+  localstack_volume:

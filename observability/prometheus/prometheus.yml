@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: file_uploader
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - host.docker.internal:8080
+
+  - job_name: file_refiner
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - host.docker.internal:2112
+
+  - job_name: file_metadata
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - host.docker.internal:2113
